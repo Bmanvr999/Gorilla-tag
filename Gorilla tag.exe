@@ -1,0 +1,47 @@
+using UnityEngine;
+
+public class MonkeyMovement : MonoBehaviour
+{
+    public Transform leftHand;
+    public Transform rightHand;
+    public float moveForce = 5f;
+
+    private Rigidbody rb;
+    private Vector3 lastLeftHandPos;
+    private Vector3 lastRightHandPos;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        lastLeftHandPos = leftHand.position;
+        lastRightHandPos = rightHand.position;
+    }
+
+    void Update()
+    {
+        Vector3 leftVelocity = leftHand.position - lastLeftHandPos;
+        Vector3 rightVelocity = rightHand.position - lastRightHandPos;
+
+        Vector3 move = -(leftVelocity + rightVelocity) * moveForce;
+        rb.AddForce(move, ForceMode.VelocityChange);
+
+        lastLeftHandPos = leftHand.position;
+        lastRightHandPos = rightHand.position;
+    }
+}
+
+using UnityEngine;
+
+public class TagPlayer : MonoBehaviour
+{
+    public bool isIt = false;
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        TagPlayer other = collision.gameObject.GetComponent<TagPlayer>();
+
+        if (isIt && other != null)
+        {
+            other.isIt = true;
+            isIt = false;
+        
